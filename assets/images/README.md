@@ -5,22 +5,27 @@ Each application or software generation has its own folder and `gallery.json` ma
 ## Folders
 
 - `edesign/` — EDesign (Generation 1)
-- `epowersuite/` — EPowerSuite (Generation 2)
-- `ed3-power/` — ED³ POWER (Generation 3)
+- `epowersuite/` — ED Power Suite (Generation 2)
+- `ed3-power/windows/` — ED³ POWER for Windows
+- `ed3-power/android/` — ED³ POWER for Android
 - `root-locus/` — Root Locus
 - `power-plant/` — Power Plant
 
-Upload images into the matching folder, then edit that folder's `gallery.json`.
+## ED³ POWER screenshots
 
-Example:
+Windows and Android screenshots are kept separately, while both platforms remain on the same ED³ POWER application details page.
+
+Upload Windows screenshots into `ed3-power/windows/` and list them in `ed3-power/windows/gallery.json`. Upload Android screenshots into `ed3-power/android/` and list them in `ed3-power/android/gallery.json`.
+
+Each manifest is a JSON array of image filenames or objects with an `image` property. Example:
+
 ```json
 [
-  { "image": "Dashboard.jpg", "caption": "Main Dashboard" },
-  { "image": "Results.png", "caption": "Calculation Results" },
-  { "image": "SLD.png" }
+  "Main Screen.jpg",
+  "Calculation Results.png"
 ]
 ```
 
-The filename must match exactly, including extension and letter case. Captions are optional. The order in the array is the display order. Do not add images from different applications or generations to the same manifest.
+The filename must match exactly, including extension and letter case. The order in the array is the display order. Captions are not displayed. Do not mix screenshots from different applications or platforms in one manifest.
 
-For each new image: upload it to the relevant folder, then add its filename and optional caption to `gallery.json`. No HTML, CSS or JavaScript changes are needed.
+For other applications, continue using the existing `gallery.json` in each application's folder. No HTML changes are needed when adding more images.
