@@ -110,13 +110,19 @@
               ]
             }
           },
-          "galleryManifest": "assets/images/ed3-power/gallery.json",
+          "galleryManifest": {
+            "Windows": "assets/images/ed3-power/windows/gallery.json",
+            "Android": "assets/images/ed3-power/android/gallery.json"
+          },
           "pageId": "ed3-power",
           "pricing": "paid"
         }
       ],
       "enabled": true,
-      "galleryManifest": "assets/images/ed3-power/gallery.json",
+      "galleryManifest": {
+        "Windows": "assets/images/ed3-power/windows/gallery.json",
+        "Android": "assets/images/ed3-power/android/gallery.json"
+      },
       "pricing": "paid"
     },
     {
