@@ -13,17 +13,22 @@
       "category": "Electrical Power Engineering",
       "group": "power",
       "family": true,
-      "description": "The latest generation of the electrical design software family, bringing together tools for cable sizing, voltage drop, short-circuit calculations and single-line diagram workflows.",
+      "description": "ED³ POWER is an advanced electrical engineering suite for designing and analyzing electrical distribution systems. It combines fully automated and user-controlled cable sizing with engineering calculation tools, drawing generation, and customizable cable catalogues.",
       "platforms": [
         "Windows",
         "Android"
       ],
       "features": [
-        "Manual and automated cable sizing workflows",
-        "Voltage drop calculations",
-        "Short-circuit calculations",
-        "Single-line diagram generation",
-        "Engineering reports and project workflows"
+        "User-Controlled Cable Sizing: Build complete projects from a Transformer, Generator, or User Defined source down to the final distribution boards. Perform circuit breaker selection, cable sizing, derating, voltage drop, and cumulative short circuit calculations with control over engineering inputs.",
+        "Project Management & Local Storage: Create and manage multiple projects, save them locally, and resume work at any time.",
+        "Automatic Cable Sizing: Import a prepared Panel Schedule to automatically process all panels, including circuit breaker selection, cable sizing, derating, voltage drop, and short circuit calculations.",
+        "Single Line Diagram (SLD): Preview automatically generated project diagrams inside the software before exporting them as DXF files for AutoCAD.",
+        "Programmable Engineering Reports: Export detailed Excel reports in Formula Report or Fixed Report format, with embedded calculation formulas in the programmable version.",
+        "Multiple Cable & Busway Catalogues: Use available Elsewedy catalogues, add custom cable catalogues such as Alfanar and Riyadh Cables, and work with built-in or custom busway data.",
+        "Cable Tray Sizing: Calculate the required cable tray width and export programmable Excel reports or detailed DXF drawings for AutoCAD.",
+        "Voltage Unbalance Analysis: Suggests load redistribution between phases (R, Y, B) to help reduce voltage unbalance.",
+        "Generator Sizing: Determines suitable generator capacities using multiple engineering factors, including voltage dip, with calculation reports and technical references.",
+        "Windows & Android Support: Available for both desktop and mobile platforms."
       ],
       "screenshots": [],
       "releaseRules": {
@@ -48,7 +53,7 @@
         {
           "name": "EDesign",
           "versionLabel": "Version 1",
-          "description": "First generation of the electrical design software.",
+          "description": "First generation: electrical distribution calculations, cable selection, panel schedule processing, and voltage unbalance analysis.",
           "platforms": [
             "Windows"
           ],
@@ -67,7 +72,7 @@
         {
           "name": "ED Power Suite",
           "versionLabel": "Version 2",
-          "description": "Second generation of the electrical design software.",
+          "description": "Second generation: expanded cable sizing workflows, programmable reports, Single Line Diagram generation, and additional engineering tools.",
           "platforms": [
             "Windows"
           ],
@@ -87,7 +92,7 @@
         {
           "name": "ED³ POWER",
           "versionLabel": "Version 3 · Latest",
-          "description": "The latest generation of the electrical design software.",
+          "description": "Latest generation: user-controlled and automatic cable sizing, project storage, enhanced SLD workflows, and customizable catalogues.",
           "platforms": [
             "Windows",
             "Android"
@@ -131,14 +136,17 @@
       "shortName": "RL",
       "category": "Control Systems",
       "group": "other",
-      "description": "A control engineering application for Root Locus analysis, helping users study closed-loop pole trajectories as the system gain changes.",
+      "description": "A specialized application for root locus analysis and visualization, helping engineering students and control engineers study system stability and closed-loop behavior.",
       "platforms": [
         "Android"
       ],
       "features": [
-        "Root Locus analysis",
-        "Study of closed-loop pole trajectories",
-        "System gain analysis"
+        "Root Locus Plotting: Draws the root locus diagram using either point-based or continuous-line plotting.",
+        "Poles & Zeros Calculation: Automatically calculates and displays the system poles and zeros.",
+        "Closed-Loop Roots: Calculates the closed-loop poles for any selected gain value (K).",
+        "Damping Ratio (ζ): Calculates the system damping ratio.",
+        "Critical Gain (Kcr): Determines the critical gain value and displays the corresponding closed-loop roots.",
+        "Stability Range Analysis: Tracks real poles on the graph as the gain (K) changes through an interactive slider, helping identify the system's stability range."
       ],
       "screenshots": [],
       "releaseRules": {
@@ -159,15 +167,18 @@
       "shortName": "PP",
       "category": "Thermodynamics",
       "group": "other",
-      "description": "A thermodynamic engineering application for Rankine Cycle analysis, using built-in steam tables to calculate steam properties and visualize the cycle processes.",
+      "description": "A specialized engineering application for accessing thermodynamic properties of water and steam, exploring steam tables, and analyzing Rankine cycle power plants.",
       "platforms": [
         "Android"
       ],
       "features": [
-        "Rankine Cycle analysis",
-        "Built-in steam tables",
-        "Steam property calculations",
-        "Cycle visualization"
+        "Two Built-in Steam Table References: Includes Dynamic Tables of Water Vapor – SI Units and Properties of Water and Steam – Thermodynamic Properties of Ordinary Water Substance.",
+        "Interactive Steam Tables: Browse individual tables inside the application and search for properties using pressure (bar) and temperature.",
+        "PDF Export: Export the available steam table references as PDF files for offline use.",
+        "Rankine Cycle Analysis: Build and analyze Simple Rankine, Reheat, Open Feedwater Heater, and Closed Feedwater Heater configurations, individually or in combination.",
+        "Automatic Cycle Diagram: Generates the Rankine cycle diagram based on the entered engineering data.",
+        "Thermodynamic Calculations: Calculates enthalpy values, energy balances, and overall thermal efficiency.",
+        "Step-by-Step Solution: Displays the calculation procedure and solution steps."
       ],
       "screenshots": [],
       "releaseRules": {
@@ -191,11 +202,23 @@
       "showOnHome": false,
       "familyParent": "ed3-power",
       "generationLabel": "Version 1",
-      "description": "First generation of the electrical design software.",
+      "description": "EDesign is a practical engineering tool designed to simplify electrical distribution system calculations and cable selection. It allows engineers to work directly with project panel schedules or perform calculations manually, while saving projects for future access.",
       "platforms": [
         "Windows"
       ],
-      "features": [],
+      "features": [
+        "Panel Schedule Import & Automatic Reports: Imports the project's Panel Schedule, reads all sheets automatically, and generates a comprehensive Excel report.",
+        "Integrated Project Management: Perform calculations inside the software, save projects, and reopen them later without importing the Panel Schedule again.",
+        "Automatic Circuit Breaker & Cable Selection: Selects suitable circuit breakers and cable sizes based on load current and installation conditions.",
+        "Cable Derating Calculations: Applies cable derating factors (DF) and determines whether a larger cable size is required.",
+        "Automatic Voltage Drop Calculation: Retrieves mV/A/m values from the Elsewedy Cables catalogue, calculates voltage drop, and checks whether cable resizing is necessary.",
+        "Short Circuit Calculations: Performs short circuit calculations using cable AC resistance (Rac) values retrieved automatically from the catalogue.",
+        "Flexible Engineering Control: Allows engineers to adjust automatically selected values, such as the proposed circuit breaker.",
+        "Complete LV Cable Catalogue: Includes the complete Elsewedy Low Voltage cable catalogue, available to access and download.",
+        "Busway / Busduct Selection: Includes catalogues from well-known manufacturers for selecting busway systems between the main distribution panel and transformer.",
+        "Voltage Unbalance Analysis: Import a load schedule or enter loads manually to identify load transfers between phases that can help reduce voltage unbalance.",
+        "Built-in Tutorial Videos: Includes instructional videos explaining the software's functions and operation."
+      ],
       "galleryManifest": "assets/images/edesign/gallery.json",
       "releaseRules": {
         "Windows": {
@@ -217,11 +240,22 @@
       "showOnHome": false,
       "familyParent": "ed3-power",
       "generationLabel": "Version 2",
-      "description": "Second generation of the electrical design software.",
+      "description": "ED Power Suite is an advanced development of EDesign, offering a more comprehensive set of tools for electrical distribution system design, calculations, and automation.",
       "platforms": [
         "Windows"
       ],
-      "features": [],
+      "features": [
+        "Automatic Cable Sizing: Processes the project Panel Schedule, selects circuit breakers and cables, applies derating and voltage drop calculations, determines final cable sizes, and calculates short circuit currents for all panels.",
+        "Programmable Excel Reports: Generates detailed Excel reports with embedded calculation formulas for reviewing and verifying results.",
+        "Single Line Diagram Generation: Automatically generates and exports the project's Single Line Diagram, requiring only minor drawing adjustments.",
+        "Manual Cable Sizing: Allows engineers to work on individual panels with greater control, save their work, and export results to Excel.",
+        "Interactive Single Line Diagram: Automatically displays and updates the project's panel connections inside the software as new panels are added.",
+        "Voltage Unbalance Analysis: Suggests load redistribution between phases (R, Y, B) to help reduce voltage unbalance.",
+        "Cable Tray Sizing: Calculates the required cable tray size and exports a programmable Excel report or a DXF drawing for AutoCAD.",
+        "Generator Sizing: Selects suitable generator capacities using multiple engineering factors, including voltage dip, with Excel reports and technical references.",
+        "Smart Engineering Features: Automates repetitive design tasks, including replacing EVO-generated blocks in AutoCAD drawings.",
+        "Built-in LV Cable Catalogue: Includes the complete Elsewedy Low Voltage cable catalogue for automatic cable data retrieval."
+      ],
       "galleryManifest": "assets/images/epowersuite/gallery.json",
       "releaseRules": {
         "Windows": {
