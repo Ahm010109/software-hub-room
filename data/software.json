@@ -128,7 +128,11 @@
         "Windows": "assets/images/ed3-power/windows/gallery.json",
         "Android": "assets/images/ed3-power/android/gallery.json"
       },
-      "pricing": "paid"
+      "pricing": "paid",
+      "releaseDates": {
+        "Windows": "2026-08-24",
+        "Android": "2026-08-24"
+      }
     },
     {
       "id": "root-locus",
@@ -159,7 +163,10 @@
       },
       "enabled": true,
       "galleryManifest": "assets/images/root-locus/gallery.json",
-      "pricing": "free"
+      "pricing": "free",
+      "releaseDates": {
+        "Android": "2025-04-20"
+      }
     },
     {
       "id": "power-plant",
@@ -190,7 +197,10 @@
       },
       "enabled": true,
       "galleryManifest": "assets/images/power-plant/gallery.json",
-      "pricing": "free"
+      "pricing": "free",
+      "releaseDates": {
+        "Android": "2025-02-28"
+      }
     },
     {
       "id": "edesign",
@@ -228,7 +238,10 @@
         }
       },
       "enabled": true,
-      "pricing": "free"
+      "pricing": "free",
+      "releaseDates": {
+        "Windows": "2025-02-14"
+      }
     },
     {
       "id": "epowersuite",
@@ -266,7 +279,10 @@
         }
       },
       "enabled": true,
-      "pricing": "free"
+      "pricing": "free",
+      "releaseDates": {
+        "Windows": "2025-07-19"
+      }
     }
   ]
 }
