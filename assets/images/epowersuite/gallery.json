@@ -1,32 +1,34 @@
 [
   {
-    "image": "Manual Cable Sizing.png",
+    "image": "Manual Cable Sizing.jpg",
     "caption": "Manual Cable Sizing"
   },
   {
-    "image": "Cable Sizng Report.png",
-    "caption": "Cable Sizng Report"
+    "image": "Cable Sizng Report.jpg",
+    "caption": "Cable Sizing Report"
   },
   {
-    "image": "Single Line Diagram.png",
+    "image": "Single Line Diagram.jpg",
     "caption": "Single Line Diagram"
   },
   {
-    "image": "Automatic Cable Sizing.png",
+    "image": "Automatic Cable Sizing.jpg",
     "caption": "Automatic Cable Sizing"
-  }
-   {
-    "image": "Automatic Cable Sizing.png",
-    "caption": "Automatic Cable Sizing"
-  }
-   {
-    "image": "Cable Tray Sizing.png",
+  },
+  {
+    "image": "Cable Tray Sizing.jpg",
     "caption": "Cable Tray Sizing"
-  } {
-    "image": "Cable Tray Report.png",
+  },
+  {
+    "image": "Cable Tray Report.jpg",
     "caption": "Cable Tray Report"
-  } {
-    "image": "Generator Sizing.png",
+  },
+  {
+    "image": "Generator Sizing.jpg",
     "caption": "Generator Sizing"
+  },
+  {
+    "image": "Generator Sizing Report.jpg",
+    "caption": "Generator Sizing Report"
   }
 ]
