@@ -14,17 +14,100 @@
       "group": "power",
       "family": true,
       "description": "The latest generation of the electrical design software family, bringing together tools for cable sizing, voltage drop, short-circuit calculations and single-line diagram workflows.",
-      "platforms": ["Windows", "Android"],
-      "features": ["Manual and automated cable sizing workflows", "Voltage drop calculations", "Short-circuit calculations", "Single-line diagram generation", "Engineering reports and project workflows"],
+      "platforms": [
+        "Windows",
+        "Android"
+      ],
+      "features": [
+        "Manual and automated cable sizing workflows",
+        "Voltage drop calculations",
+        "Short-circuit calculations",
+        "Single-line diagram generation",
+        "Engineering reports and project workflows"
+      ],
       "screenshots": [],
       "releaseRules": {
-        "Windows": { "keywords": ["ed3 power", "ed³ power", "ed power 3", "ed3-power windows"] },
-        "Android": { "keywords": ["ed3 power mobile", "ed³ power mobile", "ed power mobile", "ed3-power android"] }
+        "Windows": {
+          "keywords": [
+            "ed3 power",
+            "ed³ power",
+            "ed power 3",
+            "ed3-power windows"
+          ]
+        },
+        "Android": {
+          "keywords": [
+            "ed3 power mobile",
+            "ed³ power mobile",
+            "ed power mobile",
+            "ed3-power android"
+          ]
+        }
       },
       "generations": [
-        {"name":"EDesign","versionLabel":"Version 1","description":"First generation of the electrical design software.","platforms":["Windows"],"releaseRules":{"Windows":{"keywords":["edesign","edsign"]}}},
-        {"name":"EPowerSuite","versionLabel":"Version 2","description":"Second generation of the electrical design software.","platforms":["Windows"],"releaseRules":{"Windows":{"keywords":["epowersuite","edpowersuite","ed power suite"]}}},
-        {"name":"ED³ POWER","versionLabel":"Version 3 · Latest","description":"The latest generation of the electrical design software.","platforms":["Windows","Android"],"releaseRules":{"Windows":{"keywords":["ed3 power","ed³ power","ed power 3","ed3-power windows"]},"Android":{"keywords":["ed3 power mobile","ed³ power mobile","ed power mobile","ed3-power android"]}}}
+        {
+          "name": "EDesign",
+          "versionLabel": "Version 1",
+          "description": "First generation of the electrical design software.",
+          "platforms": [
+            "Windows"
+          ],
+          "releaseRules": {
+            "Windows": {
+              "keywords": [
+                "edesign",
+                "edsign"
+              ]
+            }
+          },
+          "galleryManifest": "assets/images/edesign/gallery.json"
+        },
+        {
+          "name": "EPowerSuite",
+          "versionLabel": "Version 2",
+          "description": "Second generation of the electrical design software.",
+          "platforms": [
+            "Windows"
+          ],
+          "releaseRules": {
+            "Windows": {
+              "keywords": [
+                "epowersuite",
+                "edpowersuite",
+                "ed power suite"
+              ]
+            }
+          },
+          "galleryManifest": "assets/images/epowersuite/gallery.json"
+        },
+        {
+          "name": "ED³ POWER",
+          "versionLabel": "Version 3 · Latest",
+          "description": "The latest generation of the electrical design software.",
+          "platforms": [
+            "Windows",
+            "Android"
+          ],
+          "releaseRules": {
+            "Windows": {
+              "keywords": [
+                "ed3 power",
+                "ed³ power",
+                "ed power 3",
+                "ed3-power windows"
+              ]
+            },
+            "Android": {
+              "keywords": [
+                "ed3 power mobile",
+                "ed³ power mobile",
+                "ed power mobile",
+                "ed3-power android"
+              ]
+            }
+          },
+          "galleryManifest": "assets/images/ed3-power/gallery.json"
+        }
       ],
       "enabled": true
     },
@@ -35,10 +118,23 @@
       "category": "Control Systems",
       "group": "other",
       "description": "A control engineering application for Root Locus analysis, helping users study closed-loop pole trajectories as the system gain changes.",
-      "platforms": ["Android"],
-      "features": ["Root Locus analysis","Study of closed-loop pole trajectories","System gain analysis"],
+      "platforms": [
+        "Android"
+      ],
+      "features": [
+        "Root Locus analysis",
+        "Study of closed-loop pole trajectories",
+        "System gain analysis"
+      ],
       "screenshots": [],
-      "releaseRules": {"Android":{"keywords":["root locus","root-locus"]}},
+      "releaseRules": {
+        "Android": {
+          "keywords": [
+            "root locus",
+            "root-locus"
+          ]
+        }
+      },
       "enabled": true
     },
     {
@@ -48,10 +144,24 @@
       "category": "Thermodynamics",
       "group": "other",
       "description": "A thermodynamic engineering application for Rankine Cycle analysis, using built-in steam tables to calculate steam properties and visualize the cycle processes.",
-      "platforms": ["Android"],
-      "features": ["Rankine Cycle analysis","Built-in steam tables","Steam property calculations","Cycle visualization"],
+      "platforms": [
+        "Android"
+      ],
+      "features": [
+        "Rankine Cycle analysis",
+        "Built-in steam tables",
+        "Steam property calculations",
+        "Cycle visualization"
+      ],
       "screenshots": [],
-      "releaseRules": {"Android":{"keywords":["power plant","power-plant"]}},
+      "releaseRules": {
+        "Android": {
+          "keywords": [
+            "power plant",
+            "power-plant"
+          ]
+        }
+      },
       "enabled": true
     }
   ]
