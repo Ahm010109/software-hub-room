@@ -8,34 +8,68 @@ function matches(rule,releases,platform){if(!rule)return[];return releases.filte
 function size(bytes){if(!bytes)return"Size unavailable";return bytes/1048576>=1024?(bytes/1073741824).toFixed(2)+" GB":(bytes/1048576).toFixed(1)+" MB";}
 function el(tag,className,text){const item=document.createElement(tag);if(className)item.className=className;if(text!==undefined)item.textContent=text;return item;}
 function pricingBadge(item){return el("span","pricing-tag "+(item.pricing==="paid"?"paid":"free"),item.pricing==="paid"?"Paid":"Free");}
-function openImageViewer(src,alt){
- let viewer=document.getElementById("image-viewer");
- if(!viewer){viewer=el("div","image-viewer");viewer.id="image-viewer";viewer.setAttribute("role","dialog");viewer.setAttribute("aria-modal","true");viewer.setAttribute("aria-label","Screenshot preview");
-  const close=el("button","image-viewer-close","×");close.type="button";close.setAttribute("aria-label","Close image");
-  const image=document.createElement("img");image.className="image-viewer-content";
-  viewer.append(close,image);document.body.append(viewer);
-  close.addEventListener("click",()=>viewer.classList.remove("open"));
-  viewer.addEventListener("click",event=>{if(event.target===viewer)viewer.classList.remove("open");});
-  document.addEventListener("keydown",event=>{if(event.key==="Escape")viewer.classList.remove("open");});
- }
- const image=viewer.querySelector("img");image.src=src;image.alt=alt;viewer.classList.add("open");
+
+let viewerImages=[],viewerIndex=0;
+function updateImageViewer(){
+ const viewer=document.getElementById("image-viewer");if(!viewer||!viewerImages.length)return;
+ const current=viewerImages[viewerIndex],image=viewer.querySelector(".image-viewer-content");
+ image.src=current.src;image.alt=current.alt||"Screenshot";
+ viewer.querySelector(".image-viewer-counter").textContent=(viewerIndex+1)+" / "+viewerImages.length;
+ const single=viewerImages.length<2;
+ viewer.querySelector(".image-viewer-prev").disabled=single;
+ viewer.querySelector(".image-viewer-next").disabled=single;
 }
-async function renderGallery(manifestPath){
- const section=el("section","detail-section screenshot-section");section.append(el("h2","","Screenshots"));
+function showPreviousImage(){if(viewerImages.length<2)return;viewerIndex=(viewerIndex-1+viewerImages.length)%viewerImages.length;updateImageViewer();}
+function showNextImage(){if(viewerImages.length<2)return;viewerIndex=(viewerIndex+1)%viewerImages.length;updateImageViewer();}
+function closeImageViewer(){const viewer=document.getElementById("image-viewer");if(viewer)viewer.classList.remove("open");}
+function openImageViewer(images,index){
+ let viewer=document.getElementById("image-viewer");
+ if(!viewer){
+  viewer=el("div","image-viewer");viewer.id="image-viewer";viewer.setAttribute("role","dialog");viewer.setAttribute("aria-modal","true");viewer.setAttribute("aria-label","Screenshot gallery");
+  const close=el("button","image-viewer-close","×");close.type="button";close.setAttribute("aria-label","Close image");
+  const prev=el("button","image-viewer-nav image-viewer-prev","‹");prev.type="button";prev.setAttribute("aria-label","Previous image");
+  const next=el("button","image-viewer-nav image-viewer-next","›");next.type="button";next.setAttribute("aria-label","Next image");
+  const image=document.createElement("img");image.className="image-viewer-content";
+  const counter=el("div","image-viewer-counter","");
+  viewer.append(close,prev,image,next,counter);document.body.append(viewer);
+  close.addEventListener("click",closeImageViewer);
+  prev.addEventListener("click",event=>{event.stopPropagation();showPreviousImage();});
+  next.addEventListener("click",event=>{event.stopPropagation();showNextImage();});
+  viewer.addEventListener("click",event=>{if(event.target===viewer)closeImageViewer();});
+  document.addEventListener("keydown",event=>{
+   if(!viewer.classList.contains("open"))return;
+   if(event.key==="Escape")closeImageViewer();
+   else if(event.key==="ArrowLeft")showPreviousImage();
+   else if(event.key==="ArrowRight")showNextImage();
+  });
+ }
+ viewerImages=images;viewerIndex=index;updateImageViewer();viewer.classList.add("open");
+}
+async function renderGallery(manifestPath,title){
+ const section=el("section","detail-section screenshot-section");section.append(el("h2","",title||"Screenshots"));
  try{
   const entries=await getJson(manifestPath);
   if(!Array.isArray(entries)||!entries.length){section.append(el("p","muted","Screenshots will be added here."));return section;}
-  const gallery=el("div","screenshot-gallery"),folder=manifestPath.slice(0,manifestPath.lastIndexOf("/")+1);
-  entries.forEach(entry=>{const item=typeof entry==="string"?{image:entry}:entry;if(!item||!item.image)return;
+  const gallery=el("div","screenshot-gallery"),folder=manifestPath.slice(0,manifestPath.lastIndexOf("/")+1),viewerItems=[];
+  entries.forEach(entry=>{
+   const item=typeof entry==="string"?{image:entry}:entry;if(!item||!item.image)return;
    const figure=el("figure","screenshot-item"),button=el("button","screenshot-thumb"),img=document.createElement("img");
    img.src=folder+item.image;img.alt="Screenshot";img.loading="lazy";button.type="button";button.setAttribute("aria-label","View screenshot");
-   img.addEventListener("error",()=>{figure.classList.add("image-missing");img.alt="Image unavailable: "+item.image;button.disabled=true;});
-   button.append(img);button.addEventListener("click",()=>openImageViewer(img.src,img.alt));figure.append(button);
+   const viewerItem={src:img.src,alt:"Screenshot"};const viewerPosition=viewerItems.length;viewerItems.push(viewerItem);
+   img.addEventListener("error",()=>{figure.classList.add("image-missing");img.alt="Image unavailable: "+item.image;button.disabled=true;viewerItems[viewerPosition]=null;});
+   button.append(img);button.addEventListener("click",()=>openImageViewer(viewerItems.filter(Boolean),viewerItems.slice(0,viewerPosition+1).filter(Boolean).length-1));figure.append(button);
    gallery.append(figure);
   });
   if(gallery.children.length)section.append(gallery);else section.append(el("p","muted","No valid images are listed in this gallery yet."));
  }catch(error){section.append(el("p","muted","This gallery is not available yet."));console.warn("Gallery load failed:",manifestPath,error);}
  return section;
+}
+async function renderGalleryCollection(manifests){
+ const wrapper=el("div","gallery-platforms");
+ for(const [platform,path] of Object.entries(manifests||{})){
+  if(path)wrapper.append(await renderGallery(path,platform+" Screenshots"));
+ }
+ return wrapper;
 }
 function renderReleaseSection(platforms,rules,releases){
  const section=el("section","detail-section");section.append(el("h2","","Version & Release Information"));
@@ -78,7 +112,8 @@ async function init(){
   const badges=el("div","platform-badges");(item.platforms||[]).forEach(platform=>badges.append(el("span","category-tag",platform)));hero.append(badges);root.append(hero);
   if(item.features?.length){const features=el("section","detail-section");features.append(el("h2","","Key Features"));const list=el("ul","feature-list");item.features.forEach(feature=>list.append(el("li","",feature)));features.append(list);root.append(features);}
   if(item.family&&item.generations)root.append(renderGenerationNavigation(item));
-  if(item.galleryManifest)root.append(await renderGallery(item.galleryManifest));
+  if(typeof item.galleryManifest==="string")root.append(await renderGallery(item.galleryManifest));
+  else if(item.galleryManifest&&typeof item.galleryManifest==="object")root.append(await renderGalleryCollection(item.galleryManifest));
   root.append(renderReleaseSection(item.platforms||[],item.releaseRules,releases));
  }catch(error){root.replaceChildren(el("p","empty-card","Application details could not be loaded. Please refresh the page."));console.error(error);}
 }
