@@ -1,0 +1,70 @@
+{
+  "site": {
+    "name": "Software Hub Room",
+    "tagline": "Good tools. Better work.",
+    "releaseRepository": "Ahm010109/software-hub-Release"
+  },
+  "software": [
+    {
+      "id": "root-locus",
+      "name": "Root Locus",
+      "shortName": "RL",
+      "category": "Control System",
+      "description": "An Android application for Control System analysis, focused on Root Locus.",
+      "platforms": ["Android"],
+      "releaseRules": {
+        "Android": { "keywords": ["root locus", "root-locus"] }
+      },
+      "enabled": true
+    },
+    {
+      "id": "power-plant",
+      "name": "Power Plant",
+      "shortName": "PP",
+      "category": "Engineering",
+      "description": "A practical Android tool for power plant engineering calculations.",
+      "platforms": ["Android"],
+      "releaseRules": {
+        "Android": { "keywords": ["power plant", "power-plant"] }
+      },
+      "enabled": true
+    },
+    {
+      "id": "edesign",
+      "name": "EDesign",
+      "shortName": "eD",
+      "category": "Electrical Engineering",
+      "description": "Electrical engineering design and calculation software for Windows.",
+      "platforms": ["Windows"],
+      "releaseRules": {
+        "Windows": { "keywords": ["edesign", "edsign"] }
+      },
+      "enabled": true
+    },
+    {
+      "id": "edpowersuite",
+      "name": "EDPowerSuite",
+      "shortName": "PS",
+      "category": "Electrical Engineering",
+      "description": "A professional suite of electrical engineering design and calculation tools.",
+      "platforms": ["Windows"],
+      "releaseRules": {
+        "Windows": { "keywords": ["edpowersuite", "ed power suite"] }
+      },
+      "enabled": true
+    },
+    {
+      "id": "ed3-power",
+      "name": "ED³ POWER",
+      "shortName": "ED³",
+      "category": "Electrical Engineering",
+      "description": "The latest generation of the electrical engineering suite, bringing advanced cable sizing, voltage drop, short-circuit and single-line diagram tools together. Available for Windows and Android.",
+      "platforms": ["Windows", "Android"],
+      "releaseRules": {
+        "Windows": { "keywords": ["ed3 power", "ed³ power", "ed power 3", "ed3-power windows"] },
+        "Android": { "keywords": ["ed3 power mobile", "ed³ power mobile", "ed power mobile", "ed3-power android"] }
+      },
+      "enabled": true
+    }
+  ]
+}
