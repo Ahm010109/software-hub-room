@@ -1,30 +1,30 @@
 [
   {
-    "image": "Manual Cable Sizing.png",
+    "image": "Manual Cable Sizing.jpg",
     "caption": "Manual Cable Sizing"
   },
   {
-    "image": "Manual Cable Sizing-Panels.png",
-    "caption": "Manual Cable Sizing-Panels"
+    "image": "Manual Cable Sizing-Panels.jpg",
+    "caption": "Manual Cable Sizing – Panels"
   },
   {
-    "image": "Manual Cable Sizing-busway.png",
-    "caption": "Manual Cable Sizing-busway"
+    "image": "Manual Cable Sizing-busway.jpg",
+    "caption": "Manual Cable Sizing – Busway"
   },
   {
-    "image": "Project Report.png",
+    "image": "Project Report.jpg",
     "caption": "Project Report"
   },
   {
-    "image": "Disply Calculations.png",
-    "caption": "Disply Calculations"
-  }
-   {
-    "image": "Automatic Cable Sizing.png",
+    "image": "Disply Calculations.jpg",
+    "caption": "Display Calculations"
+  },
+  {
+    "image": "Automatic Cable Sizing.jpg",
     "caption": "Automatic Cable Sizing"
   },
   {
-    "image": "Voltage Unbalance.png",
+    "image": "Voltage Unbalance.jpg",
     "caption": "Voltage Unbalance"
   }
 ]
