@@ -83,7 +83,7 @@ async function renderGalleryCollection(manifests){
  }
  return wrapper;
 }
-function renderReleaseSection(platforms,rules,releases){
+function renderReleaseSection(platforms,rules,releases,releaseDates={}){
  const section=el("section","detail-section");section.append(el("h2","","Version & Release Information"));
  platforms.forEach(platform=>{
   section.append(el("h3","platform-heading",platform));
@@ -91,7 +91,7 @@ function renderReleaseSection(platforms,rules,releases){
   if(!found.length){section.append(el("p","muted","No published release is available for this platform yet."));return;}
   found.forEach(release=>{
    const asset=(release.assets||[]).find(item=>platformOfAsset(item)===platform),row=el("div","release-card"),info=el("div","release-info");
-   const date=release.published_at||release.created_at;
+   const date=releaseDates[platform]||release.published_at||release.created_at;
    info.append(el("strong","",release.name||release.tag_name),el("span","",release.tag_name+" · "+(date?new Intl.DateTimeFormat("en",{year:"numeric",month:"short",day:"numeric"}).format(new Date(date)):"Date unavailable")+" · "+size(asset?.size)));
    const link=document.createElement("a");link.className="button small";link.href=asset?.browser_download_url||release.html_url;link.target="_blank";link.rel="noopener";link.textContent=asset?"Download":"View release";row.append(info,link);section.append(row);
   });
@@ -133,7 +133,7 @@ async function init(){
   // must never prevent the screenshot galleries from rendering.
   try{
    const releases=await getJson(RELEASES_API);
-   root.append(renderReleaseSection(item.platforms||[],item.releaseRules,releases));
+   root.append(renderReleaseSection(item.platforms||[],item.releaseRules,releases,item.releaseDates));
   }catch(releaseError){
    console.warn("Release information could not be loaded:",releaseError);
    const releaseSection=el("section","detail-section");
