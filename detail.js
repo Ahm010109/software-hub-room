@@ -7,7 +7,6 @@ function platformOfAsset(asset){const name=asset.name.toLowerCase();if(name.ends
 function matches(rule,releases,platform){if(!rule)return[];return releases.filter(release=>!release.draft&&(rule.keywords||[]).some(keyword=>normal([release.name,release.tag_name,release.body].join(" ")).includes(normal(keyword)))&&(release.assets||[]).some(asset=>platformOfAsset(asset)===platform)).sort((a,b)=>new Date(b.published_at||b.created_at)-new Date(a.published_at||a.created_at));}
 function size(bytes){if(!bytes)return"Size unavailable";return bytes/1048576>=1024?(bytes/1073741824).toFixed(2)+" GB":(bytes/1048576).toFixed(1)+" MB";}
 function el(tag,className,text){const item=document.createElement(tag);if(className)item.className=className;if(text!==undefined)item.textContent=text;return item;}
-function titleFromFilename(filename){return filename.split("/").pop().split(".").slice(0,-1).join(".").replace(/[-_]+/g," ");}
 function pricingBadge(item){return el("span","pricing-tag "+(item.pricing==="paid"?"paid":"free"),item.pricing==="paid"?"Paid":"Free");}
 function openImageViewer(src,alt){
  let viewer=document.getElementById("image-viewer");
@@ -29,10 +28,10 @@ async function renderGallery(manifestPath){
   const gallery=el("div","screenshot-gallery"),folder=manifestPath.slice(0,manifestPath.lastIndexOf("/")+1);
   entries.forEach(entry=>{const item=typeof entry==="string"?{image:entry}:entry;if(!item||!item.image)return;
    const figure=el("figure","screenshot-item"),button=el("button","screenshot-thumb"),img=document.createElement("img");
-   img.src=folder+item.image;img.alt=item.caption||titleFromFilename(item.image);img.loading="lazy";button.type="button";button.setAttribute("aria-label","View "+img.alt);
+   img.src=folder+item.image;img.alt="Screenshot";img.loading="lazy";button.type="button";button.setAttribute("aria-label","View screenshot");
    img.addEventListener("error",()=>{figure.classList.add("image-missing");img.alt="Image unavailable: "+item.image;button.disabled=true;});
    button.append(img);button.addEventListener("click",()=>openImageViewer(img.src,img.alt));figure.append(button);
-   if(item.caption)figure.append(el("figcaption","screenshot-caption",item.caption));gallery.append(figure);
+   gallery.append(figure);
   });
   if(gallery.children.length)section.append(gallery);else section.append(el("p","muted","No valid images are listed in this gallery yet."));
  }catch(error){section.append(el("p","muted","This gallery is not available yet."));console.warn("Gallery load failed:",manifestPath,error);}
