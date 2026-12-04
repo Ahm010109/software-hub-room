@@ -61,7 +61,8 @@
             }
           },
           "galleryManifest": "assets/images/edesign/gallery.json",
-          "pageId": "edesign"
+          "pageId": "edesign",
+          "pricing": "free"
         },
         {
           "name": "EPowerSuite",
@@ -80,7 +81,8 @@
             }
           },
           "galleryManifest": "assets/images/epowersuite/gallery.json",
-          "pageId": "epowersuite"
+          "pageId": "epowersuite",
+          "pricing": "free"
         },
         {
           "name": "ED³ POWER",
@@ -109,11 +111,13 @@
             }
           },
           "galleryManifest": "assets/images/ed3-power/gallery.json",
-          "pageId": "ed3-power"
+          "pageId": "ed3-power",
+          "pricing": "paid"
         }
       ],
       "enabled": true,
-      "galleryManifest": "assets/images/ed3-power/gallery.json"
+      "galleryManifest": "assets/images/ed3-power/gallery.json",
+      "pricing": "paid"
     },
     {
       "id": "root-locus",
@@ -140,7 +144,8 @@
         }
       },
       "enabled": true,
-      "galleryManifest": "assets/images/root-locus/gallery.json"
+      "galleryManifest": "assets/images/root-locus/gallery.json",
+      "pricing": "free"
     },
     {
       "id": "power-plant",
@@ -168,7 +173,8 @@
         }
       },
       "enabled": true,
-      "galleryManifest": "assets/images/power-plant/gallery.json"
+      "galleryManifest": "assets/images/power-plant/gallery.json",
+      "pricing": "free"
     },
     {
       "id": "edesign",
@@ -193,7 +199,8 @@
           ]
         }
       },
-      "enabled": true
+      "enabled": true,
+      "pricing": "free"
     },
     {
       "id": "epowersuite",
@@ -219,7 +226,8 @@
           ]
         }
       },
-      "enabled": true
+      "enabled": true,
+      "pricing": "free"
     }
   ]
 }
