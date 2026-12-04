@@ -1,26 +1,8 @@
 [
-  {
-    "image": "p1.png",
-    "caption": "p1"
-  },
-  {
-    "image": "p2.png",
-    "caption": "p2"
-  },
-  {
-    "image": "p3.png",
-    "caption": "p3"
-  },
-  {
-    "image": "p4.png",
-    "caption": "p4"
-  },
-  {
-    "image": "p5.png",
-    "caption": "p5"
-  },
-  {
-    "image": "p6.png",
-    "caption": "p6"
-  }
+  "p1.jpg",
+  "p2.jpg",
+  "p3.jpg",
+  "p4.jpg",
+  "p5.jpg",
+  "p6.jpg"
 ]
