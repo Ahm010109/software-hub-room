@@ -13,7 +13,7 @@
       "category": "Electrical Power Engineering",
       "group": "power",
       "family": true,
-      "description": "ED³ POWER is an advanced electrical engineering suite for designing and analyzing electrical distribution systems. It combines fully automated and user-controlled cable sizing with engineering calculation tools, drawing generation, and customizable cable catalogues.",
+      "description": "ED³ POWER is an advanced electrical engineering suite for switchboard design. It combines fully automated and user-controlled cable sizing with engineering design tools, drawing generation, and customizable cable catalogues.",
       "platforms": [
         "Windows",
         "Android"
@@ -174,7 +174,6 @@
       "features": [
         "Two Built-in Steam Table References: Includes Dynamic Tables of Water Vapor – SI Units and Properties of Water and Steam – Thermodynamic Properties of Ordinary Water Substance.",
         "Interactive Steam Tables: Browse individual tables inside the application and search for properties using pressure (bar) and temperature.",
-        "PDF Export: Export the available steam table references as PDF files for offline use.",
         "Rankine Cycle Analysis: Build and analyze Simple Rankine, Reheat, Open Feedwater Heater, and Closed Feedwater Heater configurations, individually or in combination.",
         "Automatic Cycle Diagram: Generates the Rankine cycle diagram based on the entered engineering data.",
         "Thermodynamic Calculations: Calculates enthalpy values, energy balances, and overall thermal efficiency.",
