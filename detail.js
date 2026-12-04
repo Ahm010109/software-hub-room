@@ -101,7 +101,9 @@ function renderGenerationNavigation(item){
 async function init(){
  try{
   const id=new URLSearchParams(location.search).get("id");
-  const [catalog,releases]=await Promise.all([getJson(DATA_URL),getJson(RELEASES_API)]);
+  // Load the software catalog first. The screenshots and application details
+  // must not depend on the Releases repository being available.
+  const catalog=await getJson(DATA_URL);
   const item=(catalog.software||[]).find(entry=>entry.id===id);
   if(!item){root.replaceChildren(el("h1","","Application not found"));return;}
   document.title=item.name+" | Electrical Engineering Tools";root.replaceChildren();
@@ -114,7 +116,18 @@ async function init(){
   if(item.family&&item.generations)root.append(renderGenerationNavigation(item));
   if(typeof item.galleryManifest==="string")root.append(await renderGallery(item.galleryManifest));
   else if(item.galleryManifest&&typeof item.galleryManifest==="object")root.append(await renderGalleryCollection(item.galleryManifest));
-  root.append(renderReleaseSection(item.platforms||[],item.releaseRules,releases));
+
+  // Load release information independently. A missing or unavailable release
+  // must never prevent the screenshot galleries from rendering.
+  try{
+   const releases=await getJson(RELEASES_API);
+   root.append(renderReleaseSection(item.platforms||[],item.releaseRules,releases));
+  }catch(releaseError){
+   console.warn("Release information could not be loaded:",releaseError);
+   const releaseSection=el("section","detail-section");
+   releaseSection.append(el("h2","","Version & Release Information"),el("p","muted","Release information is temporarily unavailable."));
+   root.append(releaseSection);
+  }
  }catch(error){root.replaceChildren(el("p","empty-card","Application details could not be loaded. Please refresh the page."));console.error(error);}
 }
 init();
