@@ -56,7 +56,19 @@ async function renderGallery(manifestPath,title){
    const figure=el("figure","screenshot-item"),button=el("button","screenshot-thumb"),img=document.createElement("img");
    img.src=folder+item.image;img.alt="Screenshot";img.loading="lazy";button.type="button";button.setAttribute("aria-label","View screenshot");
    const viewerItem={src:img.src,alt:"Screenshot"};const viewerPosition=viewerItems.length;viewerItems.push(viewerItem);
-   img.addEventListener("error",()=>{figure.classList.add("image-missing");img.alt="Image unavailable: "+item.image;button.disabled=true;viewerItems[viewerPosition]=null;});
+   // GitHub Pages can occasionally fail to serve a newly deployed image path.
+   // Retry the same exact, case-sensitive filename from the repository's raw
+   // content host before treating the screenshot as unavailable.
+   let triedRawFallback=false;
+   img.addEventListener("load",()=>{viewerItem.src=img.currentSrc||img.src;});
+   img.addEventListener("error",()=>{
+    if(!triedRawFallback){
+     triedRawFallback=true;
+     img.src="https://raw.githubusercontent.com/Ahm010109/software-hub-room/main/"+folder+encodeURIComponent(item.image).replace(/%2F/g,"/");
+     return;
+    }
+    figure.classList.add("image-missing");img.alt="Image unavailable: "+item.image;button.disabled=true;viewerItems[viewerPosition]=null;
+   });
    button.append(img);button.addEventListener("click",()=>openImageViewer(viewerItems.filter(Boolean),viewerItems.slice(0,viewerPosition+1).filter(Boolean).length-1));figure.append(button);
    gallery.append(figure);
   });
