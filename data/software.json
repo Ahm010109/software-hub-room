@@ -60,7 +60,8 @@
               ]
             }
           },
-          "galleryManifest": "assets/images/edesign/gallery.json"
+          "galleryManifest": "assets/images/edesign/gallery.json",
+          "pageId": "edesign"
         },
         {
           "name": "EPowerSuite",
@@ -78,7 +79,8 @@
               ]
             }
           },
-          "galleryManifest": "assets/images/epowersuite/gallery.json"
+          "galleryManifest": "assets/images/epowersuite/gallery.json",
+          "pageId": "epowersuite"
         },
         {
           "name": "ED³ POWER",
@@ -106,10 +108,12 @@
               ]
             }
           },
-          "galleryManifest": "assets/images/ed3-power/gallery.json"
+          "galleryManifest": "assets/images/ed3-power/gallery.json",
+          "pageId": "ed3-power"
         }
       ],
-      "enabled": true
+      "enabled": true,
+      "galleryManifest": "assets/images/ed3-power/gallery.json"
     },
     {
       "id": "root-locus",
@@ -135,7 +139,8 @@
           ]
         }
       },
-      "enabled": true
+      "enabled": true,
+      "galleryManifest": "assets/images/root-locus/gallery.json"
     },
     {
       "id": "power-plant",
@@ -159,6 +164,58 @@
           "keywords": [
             "power plant",
             "power-plant"
+          ]
+        }
+      },
+      "enabled": true,
+      "galleryManifest": "assets/images/power-plant/gallery.json"
+    },
+    {
+      "id": "edesign",
+      "name": "EDesign",
+      "shortName": "ED",
+      "category": "Electrical Power Engineering",
+      "group": "power",
+      "showOnHome": false,
+      "familyParent": "ed3-power",
+      "generationLabel": "Version 1",
+      "description": "First generation of the electrical design software.",
+      "platforms": [
+        "Windows"
+      ],
+      "features": [],
+      "galleryManifest": "assets/images/edesign/gallery.json",
+      "releaseRules": {
+        "Windows": {
+          "keywords": [
+            "edsign",
+            "edesign"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "id": "epowersuite",
+      "name": "EPowerSuite",
+      "shortName": "EPS",
+      "category": "Electrical Power Engineering",
+      "group": "power",
+      "showOnHome": false,
+      "familyParent": "ed3-power",
+      "generationLabel": "Version 2",
+      "description": "Second generation of the electrical design software.",
+      "platforms": [
+        "Windows"
+      ],
+      "features": [],
+      "galleryManifest": "assets/images/epowersuite/gallery.json",
+      "releaseRules": {
+        "Windows": {
+          "keywords": [
+            "edpowersuite",
+            "epowersuite",
+            "ed power suite"
           ]
         }
       },
