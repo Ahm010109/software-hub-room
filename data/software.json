@@ -65,7 +65,7 @@
           "pricing": "free"
         },
         {
-          "name": "EPowerSuite",
+          "name": "ED Power Suite",
           "versionLabel": "Version 2",
           "description": "Second generation of the electrical design software.",
           "platforms": [
@@ -204,7 +204,7 @@
     },
     {
       "id": "epowersuite",
-      "name": "EPowerSuite",
+      "name": "ED Power Suite",
       "shortName": "EPS",
       "category": "Electrical Power Engineering",
       "group": "power",
