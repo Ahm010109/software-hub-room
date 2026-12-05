@@ -1,4 +1,4 @@
-const DATA_URL="data/software.json?v=20261205-5",RELEASES_API="https://api.github.com/repos/Ahm010109/software-hub-Release/releases?per_page=100";
+const DATA_URL="data/software.json?v=20261205-6",RELEASES_API="https://api.github.com/repos/Ahm010109/software-hub-Release/releases?per_page=100";
 const root=document.getElementById("detail-content");
 document.getElementById("year").textContent=new Date().getFullYear();
 async function getJson(url){const response=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});if(!response.ok)throw new Error("Request failed ("+response.status+")");return response.json();}
