@@ -7,7 +7,6 @@ function platformOfAsset(asset){const name=asset.name.toLowerCase();if(name.ends
 function matches(rule,releases,platform){if(!rule)return[];return releases.filter(release=>!release.draft&&(rule.keywords||[]).some(keyword=>normal([release.name,release.tag_name,release.body].join(" ")).includes(normal(keyword)))&&(release.assets||[]).some(asset=>platformOfAsset(asset)===platform)).sort((a,b)=>new Date(b.published_at||b.created_at)-new Date(a.published_at||a.created_at));}
 function size(bytes){if(!bytes)return"Size unavailable";return bytes/1048576>=1024?(bytes/1073741824).toFixed(2)+" GB":(bytes/1048576).toFixed(1)+" MB";}
 function el(tag,className,text){const item=document.createElement(tag);if(className)item.className=className;if(text!==undefined)item.textContent=text;return item;}
-function pricingBadge(item){return el("span","pricing-tag "+(item.pricing==="paid"?"paid":"free"),item.pricing==="paid"?"Paid":"Free");}
 
 let viewerImages=[],viewerIndex=0;
 function updateImageViewer(){
@@ -104,7 +103,7 @@ function renderGenerationNavigation(item){
  const list=el("div","generation-list");
  item.generations.forEach(g=>{
   const card=el("article","generation-card"),info=el("div","generation-info");
-  info.append(el("span","eyebrow",g.versionLabel),el("h3","",g.name),el("p","muted",g.description),pricingBadge(g));
+  info.append(el("span","eyebrow",g.versionLabel),el("h3","",g.name),el("p","muted",g.description));
   const action=document.createElement("a");action.className="details-link";action.href="software.html?id="+encodeURIComponent(g.pageId||"ed3-power");action.textContent="View generation details →";
   card.append(info,action);list.append(card);
  });
@@ -120,7 +119,7 @@ async function init(){
   if(!item){root.replaceChildren(el("h1","","Application not found"));return;}
   document.title=item.name+" | Electrical Engineering Tools";root.replaceChildren();
   const hero=el("section","detail-hero"),heading=el("div","detail-title-row");
-  heading.append(el("div","eyebrow",item.category||"ENGINEERING TOOL"),el("h1","",item.name),pricingBadge(item));
+  heading.append(el("div","eyebrow",item.category||"ENGINEERING TOOL"),el("h1","",item.name));
   hero.append(heading,el("p","detail-description",item.description));
   if(item.generationLabel)hero.append(el("div","generation-version-label",item.generationLabel));
   const badges=el("div","platform-badges");(item.platforms||[]).forEach(platform=>badges.append(el("span","category-tag",platform)));hero.append(badges);root.append(hero);
