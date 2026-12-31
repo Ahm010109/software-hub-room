@@ -13,7 +13,7 @@
       "category": "Electrical Power Engineering",
       "group": "power",
       "family": true,
-      "description": "ED³ POWER is an advanced electrical engineering suite for switchboard design. It combines fully automated and user-controlled cable sizing with engineering design tools, drawing generation, and customizable cable catalogues.",
+      "description": "ED³ POWER is an electrical engineering suite for electrical distribution. It combines fully automated and user-controlled cable sizing with engineering design tools, drawing generation, and customizable cable catalogues.",
       "platforms": [
         "Windows",
         "Android"
